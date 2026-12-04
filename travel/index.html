@@ -58,9 +58,9 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <section class="frame" aria-labelledby="h-travel">
 <h2 id="h-travel">travel</h2>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-bottom: 20px">
-<p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Tokyo. Drag the globe to spin it, or pick a place from the list.</p>
+<p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Mount Fuji. Drag the globe to spin it, or pick a place from the list.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="chip">20 places</span><span class="chip">4 countries</span><span class="chip">6 U.S. national parks</span>
+<span class="chip">22 places</span><span class="chip">4 countries</span><span class="chip">6 U.S. national parks</span>
 </div>
 </div>
 
@@ -76,8 +76,36 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <p id="map-note" class="mono" style="display: none; margin: 0; text-align: center; font-size: 12px; color: var(--muted)">The map outlines didn't load; the markers still show each place.</p>
 </div>
 <div>
-<h3 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted)">photos · tap one to find it on the globe</h3>
+<h3 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted)">photos · scroll for more, tap one to find it on the globe</h3>
 <div class="strip">
+<figure class="photo">
+<button type="button" data-place="Banff" aria-label="Show Banff on the globe"><img src="photos/peyto-lake.jpg" alt="Roberto in a beanie and backpack at an overlook above a bright turquoise glacial lake ringed by forest and mountains" width="800" height="600" loading="lazy"></button>
+<figcaption>Peyto Lake, Banff</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Grand Teton" aria-label="Show Grand Teton on the globe"><img src="photos/grand-teton.jpg" alt="Roberto and two friends standing arm in arm in front of the jagged, snow-streaked Teton Range" width="800" height="600" loading="lazy"></button>
+<figcaption>Grand Teton National Park</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Mount Fuji" aria-label="Show Mount Fuji on the globe"><img src="photos/mount-fuji.jpg" alt="Roberto in a white beanie in a village of thatched roofs and a water wheel, with snow-capped Mount Fuji behind" width="900" height="600" loading="lazy"></button>
+<figcaption>Mount Fuji from Oshino Hakkai</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Kyoto" aria-label="Show Kyoto on the globe"><img src="photos/fushimi-inari.jpg" alt="Roberto throwing a peace sign at night under a tunnel of bright orange torii gates" width="400" height="600" loading="lazy"></button>
+<figcaption>Fushimi Inari, Kyoto</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Miyajima" aria-label="Show Miyajima on the globe"><img src="photos/miyajima.jpg" alt="Roberto smiling on the waterfront with the orange floating torii gate standing in the sea behind him" width="400" height="600" loading="lazy"></button>
+<figcaption>Itsukushima Shrine, Miyajima</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Kyoto" aria-label="Show Kyoto on the globe"><img src="photos/arashiyama.jpg" alt="Roberto and two friends posing on a path through towering green bamboo" width="400" height="600" loading="lazy"></button>
+<figcaption>Arashiyama bamboo grove, Kyoto</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Tokyo" aria-label="Show Tokyo on the globe"><img src="photos/tokyo.jpg" alt="Roberto laughing with a friend on a rooftop over the lit-up Tokyo skyline, with Tokyo Tower glowing orange" width="900" height="600" loading="lazy"></button>
+<figcaption>Tokyo at night</figcaption>
+</figure>
 <figure class="photo">
 <button type="button" data-place="Nashville, Tennessee" aria-label="Show Nashville, Tennessee on the globe"><img src="photos/nashville.jpg" alt="Roberto in a cap and sunglasses on a stone terrace overlooking wooded hills, with a long reflecting pool in the garden below" width="675" height="900" loading="lazy"></button>
 <figcaption>Nashville, Tennessee</figcaption>
@@ -112,7 +140,8 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
       ["Yellowstone", 44.428, -110.588, "Wyoming"], ["Grand Teton", 43.790, -110.682, "Wyoming"]] },
     { name: "Abroad", places: [
       ["Banff", 51.178, -115.571, "Canada"], ["Nassau", 25.048, -77.355, "Bahamas"],
-      ["Tokyo", 35.676, 139.650, "Japan"], ["Kyoto", 35.012, 135.768, "Japan"], ["Osaka", 34.694, 135.502, "Japan"]] }
+      ["Tokyo", 35.676, 139.650, "Japan"], ["Mount Fuji", 35.460, 138.833, "Japan"],
+      ["Kyoto", 35.012, 135.768, "Japan"], ["Osaka", 34.694, 135.502, "Japan"], ["Miyajima", 34.296, 132.320, "Japan"]] }
   ];
   var VISITED_COUNTRIES = { "840": 1, "124": 1, "044": 1, "392": 1 };   // US, Canada, Bahamas, Japan
 
