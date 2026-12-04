@@ -27,6 +27,9 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 .place:hover,.place[aria-pressed="true"]{background:var(--panel);border-color:var(--soft)}
 .place[aria-pressed="true"] .dot{background:var(--warm)}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.place.mini{width:auto;min-height:36px;padding:2px 10px;gap:8px;font-size:14px;border-color:var(--soft);background:var(--panel)}
+.place.mini .dot{width:9px;height:9px;background:var(--panel);box-shadow:none;border:2px solid var(--warm)}
+.place.mini[aria-pressed="true"] .dot{background:var(--warm)}
 .place small{margin-left:auto;color:var(--muted);font-size:12px}
 #globe{touch-action:none;cursor:grab;display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 #globe.dragging{cursor:grabbing}
@@ -63,9 +66,9 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <section class="frame" aria-labelledby="h-travel">
 <h2 id="h-travel">travel</h2>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-bottom: 20px">
-<p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Mount Fuji. Drag the globe to spin it, or pick a place from the list.</p>
+<p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Mount Fuji. Drag the globe to spin it, or pick a place from the list. The rings are where I want to go next.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="chip">24 places</span><span class="chip">4 countries</span><span class="chip">7 U.S. national parks</span>
+<span class="chip">24 places</span><span class="chip">4 countries</span><span class="chip">7 U.S. national parks</span><span class="chip">15 on the bucket list</span>
 </div>
 </div>
 
@@ -73,8 +76,12 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div class="sheet" style="border: 1px solid var(--soft); position: relative; padding: 16px 12px 12px">
 <p class="mono" aria-hidden="true" style="position: absolute; top: 10px; left: 12px; margin: 0; padding: 4px 8px; background: var(--panel); border: 1px solid var(--soft); box-shadow: 2px 2px 0 var(--soft); font-size: 12px; line-height: 1.5; color: var(--muted)">drag to rotate</p>
+<div class="mono" aria-hidden="true" style="position: absolute; bottom: 44px; left: 12px; display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; background: var(--panel); border: 1px solid var(--soft); box-shadow: 2px 2px 0 var(--soft); font-size: 12px; color: var(--muted)">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--accent)"></span>been there</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 6px; height: 6px; border-radius: 50%; border: 2px solid var(--warm)"></span>bucket list</span>
+</div>
 <svg id="globe" viewBox="0 0 520 520" role="img" aria-labelledby="globe-label">
-<title id="globe-label">A globe with a marker on each place listed beside it. The United States, Canada, the Bahamas and Japan are shaded.</title>
+<title id="globe-label">A globe with a solid dot on each place Roberto has been and a ring on each bucket-list place, all listed beside it. The United States, Canada, the Bahamas and Japan are shaded.</title>
 <g id="g-sphere"></g><g id="g-grid"></g><g id="g-land"></g><g id="g-outline"></g><g id="g-markers"></g>
 </svg>
 <p id="label" class="mono" aria-live="polite" style="margin: 4px 0 0; min-height: 24px; text-align: center; font-size: 14px; color: var(--ink)"></p>
@@ -153,6 +160,7 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 </figure>
 </div></div>
 </div>
+<div id="bucket"></div>
 </div>
 
 <div id="list" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px"></div>
@@ -183,7 +191,13 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
     { name: "Abroad", places: [
       ["Banff", 51.178, -115.571, "Canada"], ["Nassau", 25.048, -77.355, "Bahamas"],
       ["Tokyo", 35.676, 139.650, "Japan"], ["Mount Fuji", 35.460, 138.833, "Japan"],
-      ["Kyoto", 35.012, 135.768, "Japan"], ["Osaka", 34.694, 135.502, "Japan"], ["Miyajima", 34.296, 132.320, "Japan"]] }
+      ["Kyoto", 35.012, 135.768, "Japan"], ["Osaka", 34.694, 135.502, "Japan"], ["Miyajima", 34.296, 132.320, "Japan"]] },
+    { name: "Bucket list", bucket: true, places: [
+      ["Peru", -13.163, -72.545], ["Colombia", 4.711, -74.072], ["Puerto Rico", 18.466, -66.106],
+      ["Britain", 51.507, -0.128], ["Paris", 48.857, 2.352, "France"], ["Madrid", 40.417, -3.704, "Spain"],
+      ["Rome", 41.903, 12.496, "Italy"], ["Dolomites", 46.410, 11.844, "Italy"], ["Switzerland", 46.818, 8.228],
+      ["Egypt", 29.977, 31.132], ["Beijing", 39.904, 116.407, "China"], ["Chongqing", 29.563, 106.551, "China"],
+      ["Vietnam", 16.047, 108.206], ["Australia", -33.869, 151.209], ["New Zealand", -41.287, 174.776]] }
   ];
   var VISITED_COUNTRIES = { "840": 1, "124": 1, "044": 1, "392": 1 };   // US, Canada, Bahamas, Japan
 
@@ -217,22 +231,31 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
     h.className = "mono"; h.textContent = grp.name;
     h.style.cssText = "margin:0 0 4px;font-size:13px;font-weight:500;color:var(--muted)";
     box.appendChild(h);
+    var holder = box;
+    if (grp.bucket) {
+      holder = document.createElement("div");
+      holder.style.cssText = "display:flex;flex-wrap:wrap;gap:6px";
+      box.appendChild(holder);
+    }
     grp.places.forEach(function (p) {
-      var place = { name: p[0], lat: p[1], lon: p[2], where: p[3] || "" };
+      var place = { name: p[0], lat: p[1], lon: p[2], where: p[3] || "", bucket: !!grp.bucket };
       var b = document.createElement("button");
-      b.type = "button"; b.className = "place"; b.setAttribute("aria-pressed", "false");
+      b.type = "button"; b.className = place.bucket ? "place mini" : "place"; b.setAttribute("aria-pressed", "false");
       b.innerHTML = '<span class="dot" aria-hidden="true"></span><span></span>' + (place.where ? "<small></small>" : "");
       b.children[1].textContent = place.name;
       if (place.where) b.children[2].textContent = place.where;
+      if (place.bucket) b.setAttribute("aria-label", place.name + (place.where ? ", " + place.where : "") + ", on the bucket list");
       b.addEventListener("click", function () { select(place, true); });
-      box.appendChild(b);
+      holder.appendChild(b);
       place.button = b;
-      place.mark = el("circle", { r: 6, class: "mk", fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2 }, gMarkers);
-      var t = el("title", {}, place.mark); t.textContent = place.name + (place.where ? ", " + place.where : "");
+      place.mark = el("circle", place.bucket
+        ? { r: 5, class: "mk", fill: "var(--panel)", stroke: "var(--warm)", "stroke-width": 2.5 }
+        : { r: 6, class: "mk", fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2 }, gMarkers);
+      var t = el("title", {}, place.mark); t.textContent = place.name + (place.where ? ", " + place.where : "") + (place.bucket ? " (bucket list)" : "");
       place.mark.addEventListener("click", function () { select(place, false); });
       places.push(place);
     });
-    list.appendChild(box);
+    (grp.bucket ? document.getElementById("bucket") : list).appendChild(box);
   });
 
   // Photos glide by on a loop (a second, hidden copy of the row makes it seamless);
@@ -265,7 +288,7 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
     if (selected) { selected.button.setAttribute("aria-pressed", "false"); }
     selected = place;
     place.button.setAttribute("aria-pressed", "true");
-    label.textContent = place.name + (place.where ? ", " + place.where : "");
+    label.textContent = place.name + (place.where ? ", " + place.where : "") + (place.bucket ? " · bucket list" : "");
     stopAuto();
     if (spin) spinTo([-place.lon, -place.lat]);
     draw();
@@ -285,8 +308,13 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
       if (front) {
         p.mark.setAttribute("cx", xy[0].toFixed(1)); p.mark.setAttribute("cy", xy[1].toFixed(1));
         var on = p === selected;
-        p.mark.setAttribute("r", on ? 8 : 6);
-        p.mark.setAttribute("fill", on ? "var(--warm)" : "var(--accent)");
+        if (p.bucket) {
+          p.mark.setAttribute("r", on ? 7 : 5);
+          p.mark.setAttribute("fill", on ? "var(--warm)" : "var(--panel)");
+        } else {
+          p.mark.setAttribute("r", on ? 8 : 6);
+          p.mark.setAttribute("fill", on ? "var(--warm)" : "var(--accent)");
+        }
         if (on) gMarkers.appendChild(p.mark);
       }
     });
