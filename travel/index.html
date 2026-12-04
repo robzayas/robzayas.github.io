@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel · Roberto Zayas</title>
+<meta name="description" content="Places Roberto Zayas has been: national parks across the American West, cities on both coasts, Banff, the Bahamas and Japan.">
+<meta property="og:title" content="Travel · Roberto Zayas">
+<meta property="og:image" content="https://robzayas.github.io/roberto.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B2A5B'/%3E%3Cpath d='M6 24 L12 10 L18 24 L24 10' stroke='%23F7B27A' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#F3F2ED;--panel:#FFFFFF;--ink:#15181D;--muted:#4A5160;--line:#15181D;--soft:#D3D5DA;--accent:#0B2A5B;--onaccent:#FFFFFF;--warm:#B54708;--chip:#F3F2ED;--ocean:#F7F7F4;--land:#DADDE2;--visited:#B9C8E2;--grid:#E4E6EA}
+.t-dark{--bg:#121519;--panel:#1A1E24;--ink:#E9EBEF;--muted:#A9B0BC;--line:#C9CED6;--soft:#343A44;--accent:#9DBBFF;--onaccent:#0E1420;--warm:#F0A060;--chip:#232831;--ocean:#161A20;--land:#353B46;--visited:#3E5684;--grid:#242932}
+a{color:var(--accent)}a:hover{color:var(--warm)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:3px 3px 0 var(--line);text-decoration:none;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line);color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--onaccent)}
+.frame{border:1.5px solid var(--line);padding:28px 24px 24px;position:relative}
+.frame>h2{position:absolute;top:-13px;left:16px;margin:0;padding:0 8px;background:var(--bg);font-family:'IBM Plex Mono',monospace;font-style:italic;font-weight:400;font-size:17px;line-height:24px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.chip{padding:2px 10px;background:var(--chip);border:1px solid var(--line);box-shadow:2px 2px 0 var(--line);font-size:13px;font-weight:600}
+.sheet{background-color:var(--ocean);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.place{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:4px 10px;background:none;border:1px solid transparent;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.place:hover,.place[aria-pressed="true"]{background:var(--panel);border-color:var(--soft)}
+.place[aria-pressed="true"] .dot{background:var(--warm)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+.place small{margin-left:auto;color:var(--muted);font-size:12px}
+#globe{touch-action:none;cursor:grab;display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+#globe.dragging{cursor:grabbing}
+.mk{cursor:pointer}
+</style>
+</head>
+<body>
+<div id="root" class="t-light" style="min-height: 100vh; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+<div style="max-width: 980px; margin: 0 auto; padding: 32px 20px 48px; display: flex; flex-direction: column; gap: 36px">
+
+<header style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -0.01em" class="mono"><a href="../" style="color: var(--ink); text-decoration: none; font-weight: 600">Roberto Zayas</a></h1>
+<p style="margin: 0; font-size: 14px; color: var(--muted)" class="mono"><a href="../" style="color: var(--muted)">home</a> / travel</p>
+</div>
+<nav aria-label="Profiles" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<a class="btn primary" href="https://www.linkedin.com/in/roberto-zayas-780563346"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>LinkedIn</a>
+<a class="btn" href="../"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Portfolio</a>
+<button class="btn" id="themeBtn" type="button" aria-label="Toggle dark mode" aria-pressed="false" style="width: 44px; padding: 0; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</nav>
+</header>
+
+<section class="frame" aria-labelledby="h-travel">
+<h2 id="h-travel">travel</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-bottom: 20px">
+<p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Tokyo. Drag the globe to spin it, or pick a place from the list.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span class="chip">17 places</span><span class="chip">4 countries</span><span class="chip">6 U.S. national parks</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="sheet" style="flex: 999 1 420px; min-width: 0; border: 1px solid var(--soft); position: relative; padding: 16px 12px 12px">
+<p class="mono" aria-hidden="true" style="position: absolute; top: 10px; left: 12px; margin: 0; padding: 4px 8px; background: var(--panel); border: 1px solid var(--soft); box-shadow: 2px 2px 0 var(--soft); font-size: 12px; line-height: 1.5; color: var(--muted)">drag to rotate</p>
+<svg id="globe" viewBox="0 0 520 520" role="img" aria-labelledby="globe-label">
+<title id="globe-label">A globe with a marker on each place listed beside it. The United States, Canada, the Bahamas and Japan are shaded.</title>
+<g id="g-sphere"></g><g id="g-grid"></g><g id="g-land"></g><g id="g-outline"></g><g id="g-markers"></g>
+</svg>
+<p id="label" class="mono" aria-live="polite" style="margin: 4px 0 0; min-height: 24px; text-align: center; font-size: 14px; color: var(--ink)"></p>
+<p id="map-note" class="mono" style="display: none; margin: 0; text-align: center; font-size: 12px; color: var(--muted)">The map outlines didn't load; the markers still show each place.</p>
+</div>
+
+<div id="list" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px"></div>
+</div>
+</section>
+
+<footer class="mono" style="font-size: 13px; color: var(--muted)">© 2026 Roberto Zayas · <a href="../" style="color: var(--muted)">back to portfolio</a></footer>
+</div>
+</div>
+
+<script src="geokit.min.js"></script>
+<script>
+(function () {
+  // ---- Places (latitude, longitude)
+  var GROUPS = [
+    { name: "United States · cities", places: [
+      ["Orlando, Florida", 28.538, -81.379], ["Atlanta, Georgia", 33.749, -84.388],
+      ["New York City", 40.713, -74.006], ["Portland, Oregon", 45.515, -122.679],
+      ["Seattle, Washington", 47.606, -122.332], ["Idaho Falls, Idaho", 43.492, -112.034]] },
+    { name: "U.S. national parks", places: [
+      ["Yosemite", 37.865, -119.538, "California"], ["Sequoia", 36.486, -118.566, "California"],
+      ["Mount Rainier", 46.880, -121.727, "Washington"], ["North Cascades", 48.772, -121.299, "Washington"],
+      ["Yellowstone", 44.428, -110.588, "Wyoming"], ["Grand Teton", 43.790, -110.682, "Wyoming"]] },
+    { name: "Abroad", places: [
+      ["Banff", 51.178, -115.571, "Canada"], ["Nassau", 25.048, -77.355, "Bahamas"],
+      ["Tokyo", 35.676, 139.650, "Japan"], ["Kyoto", 35.012, 135.768, "Japan"], ["Osaka", 34.694, 135.502, "Japan"]] }
+  ];
+  var VISITED_COUNTRIES = { "840": 1, "124": 1, "044": 1, "392": 1 };   // US, Canada, Bahamas, Japan
+
+  var G = window.GeoKit, svg = document.getElementById("globe"), NS = "http://www.w3.org/2000/svg";
+  var R = 248, C = 260;
+  var proj = G.geoOrthographic().scale(R).translate([C, C]).clipAngle(90).precision(0.4).rotate([100, -38, 0]);
+  var path = G.geoPath(proj);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var countries = null, selected = null, places = [];
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var gSphere = document.getElementById("g-sphere"), gGrid = document.getElementById("g-grid"),
+      gLand = document.getElementById("g-land"), gOutline = document.getElementById("g-outline"),
+      gMarkers = document.getElementById("g-markers"), label = document.getElementById("label");
+
+  var sphere = el("path", { fill: "var(--panel)" }, gSphere);
+  var grid = el("path", { fill: "none", stroke: "var(--grid)", "stroke-width": 1 }, gGrid);
+  var outline = el("path", { fill: "none", stroke: "var(--line)", "stroke-width": 1.5 }, gOutline);
+  var graticule = G.geoGraticule10();
+
+  // ---- List and markers
+  var list = document.getElementById("list");
+  GROUPS.forEach(function (grp) {
+    var box = document.createElement("div");
+    var h = document.createElement("h3");
+    h.className = "mono"; h.textContent = grp.name;
+    h.style.cssText = "margin:0 0 4px;font-size:13px;font-weight:500;color:var(--muted)";
+    box.appendChild(h);
+    grp.places.forEach(function (p) {
+      var place = { name: p[0], lat: p[1], lon: p[2], where: p[3] || "" };
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "place"; b.setAttribute("aria-pressed", "false");
+      b.innerHTML = '<span class="dot" aria-hidden="true"></span><span></span>' + (place.where ? "<small></small>" : "");
+      b.children[1].textContent = place.name;
+      if (place.where) b.children[2].textContent = place.where;
+      b.addEventListener("click", function () { select(place, true); });
+      box.appendChild(b);
+      place.button = b;
+      place.mark = el("circle", { r: 6, class: "mk", fill: "var(--accent)", stroke: "var(--panel)", "stroke-width": 2 }, gMarkers);
+      var t = el("title", {}, place.mark); t.textContent = place.name + (place.where ? ", " + place.where : "");
+      place.mark.addEventListener("click", function () { select(place, false); });
+      places.push(place);
+    });
+    list.appendChild(box);
+  });
+
+  function select(place, spin) {
+    if (selected) { selected.button.setAttribute("aria-pressed", "false"); }
+    selected = place;
+    place.button.setAttribute("aria-pressed", "true");
+    label.textContent = place.name + (place.where ? ", " + place.where : "");
+    stopAuto();
+    if (spin) spinTo([-place.lon, -place.lat]);
+    draw();
+  }
+
+  // ---- Drawing
+  function draw() {
+    sphere.setAttribute("d", path({ type: "Sphere" }));
+    outline.setAttribute("d", path({ type: "Sphere" }));
+    grid.setAttribute("d", path(graticule));
+    if (countries) countries.forEach(function (c) { c.el.setAttribute("d", path(c.f) || ""); });
+    var r = proj.rotate(), center = [-r[0], -r[1]];
+    places.forEach(function (p) {
+      var front = G.geoDistance([p.lon, p.lat], center) < Math.PI / 2 - 0.02;
+      var xy = proj([p.lon, p.lat]);
+      p.mark.style.display = front ? "" : "none";
+      if (front) {
+        p.mark.setAttribute("cx", xy[0].toFixed(1)); p.mark.setAttribute("cy", xy[1].toFixed(1));
+        var on = p === selected;
+        p.mark.setAttribute("r", on ? 8 : 6);
+        p.mark.setAttribute("fill", on ? "var(--warm)" : "var(--accent)");
+        if (on) gMarkers.appendChild(p.mark);
+      }
+    });
+  }
+
+  // ---- Map outlines (Natural Earth 1:110m, via the world-atlas package)
+  function decode(topo, obj) {
+    var tf = topo.transform, arcs = topo.arcs.map(function (arc) {
+      var x = 0, y = 0;
+      return arc.map(function (pt) {
+        if (tf) { x += pt[0]; y += pt[1]; return [x * tf.scale[0] + tf.translate[0], y * tf.scale[1] + tf.translate[1]]; }
+        return pt.slice();
+      });
+    });
+    function ring(ids) {
+      var out = [];
+      ids.forEach(function (i, n) {
+        var a = i < 0 ? arcs[~i].slice().reverse() : arcs[i];
+        out = out.concat(n ? a.slice(1) : a);
+      });
+      return out;
+    }
+    function geom(g) {
+      if (g.type === "Polygon") return { type: "Polygon", coordinates: g.arcs.map(ring) };
+      if (g.type === "MultiPolygon") return { type: "MultiPolygon", coordinates: g.arcs.map(function (p) { return p.map(ring); }) };
+      return null;
+    }
+    return obj.geometries.map(function (g) { return { id: g.id, f: { type: "Feature", geometry: geom(g) } }; })
+      .filter(function (c) { return c.f.geometry; });
+  }
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (topo) {
+      countries = decode(topo, topo.objects.countries);
+      countries.forEach(function (c) {
+        var v = VISITED_COUNTRIES[c.id];
+        c.el = el("path", { fill: v ? "var(--visited)" : "var(--land)", stroke: "var(--panel)", "stroke-width": 0.6, "stroke-linejoin": "round" }, gLand);
+      });
+      draw();
+    })
+    .catch(function () { document.getElementById("map-note").style.display = "block"; });
+
+  // ---- Interaction: drag to rotate, gentle spin until touched, eased spin to a place
+  var auto = !reduce, anim = null, last = 0;
+  function stopAuto() { auto = false; }
+  function tick(t) {
+    if (auto) {
+      var dt = last ? Math.min(50, t - last) : 16;
+      var r = proj.rotate(); proj.rotate([r[0] + dt * 0.006, r[1], 0]); draw();
+    }
+    last = t;
+    requestAnimationFrame(tick);
+  }
+  function spinTo(target) {
+    if (anim) cancelAnimationFrame(anim);
+    var from = proj.rotate(), d0 = ((target[0] - from[0]) % 360 + 540) % 360 - 180;
+    var to = [from[0] + d0, target[1]];
+    if (reduce) { proj.rotate([to[0], to[1], 0]); draw(); return; }
+    var start = performance.now(), dur = 900;
+    function step(now) {
+      var k = Math.min(1, (now - start) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      proj.rotate([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e, 0]); draw();
+      if (k < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
+  }
+  var drag = null;
+  svg.addEventListener("pointerdown", function (ev) {
+    if (ev.target.classList && ev.target.classList.contains("mk")) return;
+    stopAuto(); if (anim) cancelAnimationFrame(anim);
+    drag = { x: ev.clientX, y: ev.clientY, r: proj.rotate() };
+    svg.setPointerCapture(ev.pointerId); svg.classList.add("dragging");
+  });
+  svg.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    var scale = 520 / svg.getBoundingClientRect().width, k = 0.25 * scale;
+    var phi = Math.max(-80, Math.min(80, drag.r[1] - (ev.clientY - drag.y) * k));
+    proj.rotate([drag.r[0] + (ev.clientX - drag.x) * k, phi, 0]); draw();
+  });
+  function end() { drag = null; svg.classList.remove("dragging"); }
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+
+  draw();
+  requestAnimationFrame(tick);
+
+  // ---- Dark mode, shared with the portfolio page
+  var root = document.getElementById("root"), btn = document.getElementById("themeBtn");
+  function setTheme(dark) {
+    root.className = dark ? "t-dark" : "t-light";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    document.documentElement.style.background = dark ? "#121519" : "#F3F2ED";
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  setTheme(saved ? saved === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
+  btn.addEventListener("click", function () {
+    var dark = root.className !== "t-dark"; setTheme(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
