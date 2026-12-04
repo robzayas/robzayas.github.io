@@ -30,6 +30,12 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 .place small{margin-left:auto;color:var(--muted);font-size:12px}
 #globe{touch-action:none;cursor:grab;display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 #globe.dragging{cursor:grabbing}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:2px 6px 12px 2px}
+.photo{margin:0;flex:none;background:var(--panel);border:1px solid var(--soft);box-shadow:3px 3px 0 var(--soft);padding:10px;display:flex;flex-direction:column;gap:8px}
+.photo button{padding:0;border:0;background:none;cursor:pointer;display:block}
+.photo img{display:block;height:260px;width:auto;max-width:none}
+.photo figcaption{font-size:14px}
+.photo button:hover img{outline:2px solid var(--warm);outline-offset:2px}
 .mk{cursor:pointer}
 </style>
 </head>
@@ -59,7 +65,8 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<div class="sheet" style="flex: 999 1 420px; min-width: 0; border: 1px solid var(--soft); position: relative; padding: 16px 12px 12px">
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="sheet" style="border: 1px solid var(--soft); position: relative; padding: 16px 12px 12px">
 <p class="mono" aria-hidden="true" style="position: absolute; top: 10px; left: 12px; margin: 0; padding: 4px 8px; background: var(--panel); border: 1px solid var(--soft); box-shadow: 2px 2px 0 var(--soft); font-size: 12px; line-height: 1.5; color: var(--muted)">drag to rotate</p>
 <svg id="globe" viewBox="0 0 520 520" role="img" aria-labelledby="globe-label">
 <title id="globe-label">A globe with a marker on each place listed beside it. The United States, Canada, the Bahamas and Japan are shaded.</title>
@@ -68,9 +75,20 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <p id="label" class="mono" aria-live="polite" style="margin: 4px 0 0; min-height: 24px; text-align: center; font-size: 14px; color: var(--ink)"></p>
 <p id="map-note" class="mono" style="display: none; margin: 0; text-align: center; font-size: 12px; color: var(--muted)">The map outlines didn't load; the markers still show each place.</p>
 </div>
+<div>
+<h3 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted)">photos · tap one to find it on the globe</h3>
+<div class="strip">
+<figure class="photo">
+<button type="button" data-place="Nashville, Tennessee" aria-label="Show Nashville, Tennessee on the globe"><img src="photos/nashville.jpg" alt="Roberto in a cap and sunglasses on a stone terrace overlooking wooded hills, with a long reflecting pool in the garden below" width="675" height="900" loading="lazy"></button>
+<figcaption>Nashville, Tennessee</figcaption>
+</figure>
+</div>
+</div>
+</div>
 
 <div id="list" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px"></div>
 </div>
+
 </section>
 
 <footer class="mono" style="font-size: 13px; color: var(--muted)">© 2026 Roberto Zayas · <a href="../" style="color: var(--muted)">back to portfolio</a></footer>
@@ -144,6 +162,17 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
       places.push(place);
     });
     list.appendChild(box);
+  });
+
+  // Photos: tap one to spin the globe to where it was taken
+  Array.prototype.forEach.call(document.querySelectorAll("[data-place]"), function (b) {
+    b.addEventListener("click", function () {
+      var want = b.getAttribute("data-place");
+      var hit = places.filter(function (p) { return p.name === want || p.name + ", " + p.where === want; })[0];
+      if (!hit) return;
+      select(hit, true);
+      svg.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
   });
 
   function select(place, spin) {
