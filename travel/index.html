@@ -30,8 +30,13 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 .place small{margin-left:auto;color:var(--muted);font-size:12px}
 #globe{touch-action:none;cursor:grab;display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
 #globe.dragging{cursor:grabbing}
-.strip{display:flex;gap:16px;overflow-x:auto;padding:2px 6px 12px 2px}
-.photo{margin:0;flex:none;background:var(--panel);border:1px solid var(--soft);box-shadow:3px 3px 0 var(--soft);padding:10px;display:flex;flex-direction:column;gap:8px}
+.strip{overflow-x:auto;padding:2px 0 12px}
+.track{display:flex;width:max-content}
+.strip.moving{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+.strip.moving .track{animation:marquee var(--dur,240s) linear infinite}
+.strip.moving:hover .track,.strip.moving:focus-within .track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.photo{margin:0 16px 0 0;flex:none;background:var(--panel);border:1px solid var(--soft);box-shadow:3px 3px 0 var(--soft);padding:10px;display:flex;flex-direction:column;gap:8px}
 .photo button{padding:0;border:0;background:none;cursor:pointer;display:block}
 .photo img{display:block;height:260px;width:auto;max-width:none}
 .photo figcaption{font-size:14px}
@@ -76,8 +81,8 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <p id="map-note" class="mono" style="display: none; margin: 0; text-align: center; font-size: 12px; color: var(--muted)">The map outlines didn't load; the markers still show each place.</p>
 </div>
 <div>
-<h3 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted)">photos · scroll for more, tap one to find it on the globe</h3>
-<div class="strip">
+<h3 class="mono" style="margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--muted)">photos · hover or tap to pause, tap one to find it on the globe</h3>
+<div class="strip" id="strip"><div class="track" id="track">
 <figure class="photo">
 <button type="button" data-place="Banff" aria-label="Show Banff on the globe"><img src="photos/peyto-lake.jpg" alt="Roberto in a beanie and backpack at an overlook above a bright turquoise glacial lake ringed by forest and mountains" width="800" height="600" loading="lazy"></button>
 <figcaption>Peyto Lake, Banff</figcaption>
@@ -142,7 +147,7 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <button type="button" data-place="Atlanta, Georgia" aria-label="Show Atlanta, Georgia on the globe"><img src="photos/georgia-aquarium.jpg" alt="Roberto smiling in front of a huge blue-lit aquarium window" width="800" height="600" loading="lazy"></button>
 <figcaption>Georgia Aquarium, Atlanta</figcaption>
 </figure>
-</div>
+</div></div>
 </div>
 </div>
 
@@ -225,6 +230,21 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
     });
     list.appendChild(box);
   });
+
+  // Photos glide by on a loop (a second, hidden copy of the row makes it seamless);
+  // people who ask for reduced motion keep a row they scroll themselves
+  var strip = document.getElementById("strip"), track = document.getElementById("track");
+  if (!reduce) {
+    Array.prototype.slice.call(track.children).forEach(function (fig) {
+      var copy = fig.cloneNode(true);
+      copy.setAttribute("aria-hidden", "true");
+      copy.querySelector("button").setAttribute("tabindex", "-1");
+      track.appendChild(copy);
+    });
+    strip.classList.add("moving");
+    var setSpeed = function () { track.style.setProperty("--dur", Math.max(30, track.scrollWidth / 2 / 45) + "s"); };
+    setSpeed(); window.addEventListener("load", setSpeed); window.addEventListener("resize", setSpeed);
+  }
 
   // Photos: tap one to spin the globe to where it was taken
   Array.prototype.forEach.call(document.querySelectorAll("[data-place]"), function (b) {
