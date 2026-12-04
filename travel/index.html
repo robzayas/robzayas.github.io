@@ -60,7 +60,7 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; margin-bottom: 20px">
 <p style="margin: 0; color: var(--muted); max-width: 560px">Places I've been so far, from the national parks of the American West to Mount Fuji. Drag the globe to spin it, or pick a place from the list.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="chip">22 places</span><span class="chip">4 countries</span><span class="chip">6 U.S. national parks</span>
+<span class="chip">24 places</span><span class="chip">4 countries</span><span class="chip">7 U.S. national parks</span>
 </div>
 </div>
 
@@ -87,6 +87,18 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <figcaption>Grand Teton National Park</figcaption>
 </figure>
 <figure class="photo">
+<button type="button" data-place="Glacier" aria-label="Show Glacier on the globe"><img src="photos/glacier.jpg" alt="Roberto in a dark jacket by a melting snowbank, looking out at steep peaks and a green glacial valley" width="800" height="600" loading="lazy"></button>
+<figcaption>Glacier National Park</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Toketee Falls, Oregon" aria-label="Show Toketee Falls, Oregon on the globe"><img src="photos/toketee-falls.jpg" alt="Roberto sitting on a boulder facing a waterfall that drops between basalt columns into a turquoise pool" width="450" height="600" loading="lazy"></button>
+<figcaption>Toketee Falls, Oregon</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Portland, Oregon" aria-label="Show Portland, Oregon on the globe"><img src="photos/portland-peak.jpg" alt="Roberto in silhouette with arms raised on top of a rock peak against a clear blue sky" width="800" height="600" loading="lazy"></button>
+<figcaption>Near Portland, Oregon</figcaption>
+</figure>
+<figure class="photo">
 <button type="button" data-place="Mount Fuji" aria-label="Show Mount Fuji on the globe"><img src="photos/mount-fuji.jpg" alt="Roberto in a white beanie in a village of thatched roofs and a water wheel, with snow-capped Mount Fuji behind" width="900" height="600" loading="lazy"></button>
 <figcaption>Mount Fuji from Oshino Hakkai</figcaption>
 </figure>
@@ -95,20 +107,36 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 <figcaption>Fushimi Inari, Kyoto</figcaption>
 </figure>
 <figure class="photo">
+<button type="button" data-place="Kyoto" aria-label="Show Kyoto on the globe"><img src="photos/arashiyama.jpg" alt="Roberto and two friends posing on a path through towering green bamboo" width="400" height="600" loading="lazy"></button>
+<figcaption>Arashiyama bamboo grove, Kyoto</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Kyoto" aria-label="Show Kyoto on the globe"><img src="photos/saihoji.jpg" alt="Roberto from behind on a stone path, looking over a still pond and moss-covered ground under tall trees" width="450" height="600" loading="lazy"></button>
+<figcaption>Saihō-ji moss garden, Kyoto</figcaption>
+</figure>
+<figure class="photo">
 <button type="button" data-place="Miyajima" aria-label="Show Miyajima on the globe"><img src="photos/miyajima.jpg" alt="Roberto smiling on the waterfront with the orange floating torii gate standing in the sea behind him" width="400" height="600" loading="lazy"></button>
 <figcaption>Itsukushima Shrine, Miyajima</figcaption>
 </figure>
 <figure class="photo">
-<button type="button" data-place="Kyoto" aria-label="Show Kyoto on the globe"><img src="photos/arashiyama.jpg" alt="Roberto and two friends posing on a path through towering green bamboo" width="400" height="600" loading="lazy"></button>
-<figcaption>Arashiyama bamboo grove, Kyoto</figcaption>
+<button type="button" data-place="Osaka" aria-label="Show Osaka on the globe"><img src="photos/usj-osaka.jpg" alt="Roberto in a cream sweater leaning on a Joe Cool Snoopy statue in a colorful theme-park set" width="450" height="600" loading="lazy"></button>
+<figcaption>Universal Studios Japan, Osaka</figcaption>
 </figure>
 <figure class="photo">
 <button type="button" data-place="Tokyo" aria-label="Show Tokyo on the globe"><img src="photos/tokyo.jpg" alt="Roberto laughing with a friend on a rooftop over the lit-up Tokyo skyline, with Tokyo Tower glowing orange" width="900" height="600" loading="lazy"></button>
 <figcaption>Tokyo at night</figcaption>
 </figure>
 <figure class="photo">
+<button type="button" data-place="Nassau" aria-label="Show Nassau on the globe"><img src="photos/nassau.jpg" alt="Roberto taking a photo with a small camera on a white-sand beach lined with palm trees" width="511" height="600" loading="lazy"></button>
+<figcaption>Nassau, Bahamas</figcaption>
+</figure>
+<figure class="photo">
 <button type="button" data-place="Nashville, Tennessee" aria-label="Show Nashville, Tennessee on the globe"><img src="photos/nashville.jpg" alt="Roberto in a cap and sunglasses on a stone terrace overlooking wooded hills, with a long reflecting pool in the garden below" width="675" height="900" loading="lazy"></button>
 <figcaption>Nashville, Tennessee</figcaption>
+</figure>
+<figure class="photo">
+<button type="button" data-place="Atlanta, Georgia" aria-label="Show Atlanta, Georgia on the globe"><img src="photos/georgia-aquarium.jpg" alt="Roberto smiling in front of a huge blue-lit aquarium window" width="800" height="600" loading="lazy"></button>
+<figcaption>Georgia Aquarium, Atlanta</figcaption>
 </figure>
 </div>
 </div>
@@ -128,16 +156,17 @@ a{color:var(--accent)}a:hover{color:var(--warm)}
 (function () {
   // ---- Places (latitude, longitude)
   var GROUPS = [
-    { name: "United States · cities", places: [
+    { name: "United States · cities and sights", places: [
       ["Orlando, Florida", 28.538, -81.379], ["Atlanta, Georgia", 33.749, -84.388],
       ["New York City", 40.713, -74.006], ["Boston, Massachusetts", 42.360, -71.059],
       ["Nashville, Tennessee", 36.163, -86.781], ["Franklin, North Carolina", 35.182, -83.382],
-      ["Portland, Oregon", 45.515, -122.679],
+      ["Portland, Oregon", 45.515, -122.679], ["Toketee Falls, Oregon", 43.264, -122.433],
       ["Seattle, Washington", 47.606, -122.332], ["Idaho Falls, Idaho", 43.492, -112.034]] },
     { name: "U.S. national parks", places: [
       ["Yosemite", 37.865, -119.538, "California"], ["Sequoia", 36.486, -118.566, "California"],
       ["Mount Rainier", 46.880, -121.727, "Washington"], ["North Cascades", 48.772, -121.299, "Washington"],
-      ["Yellowstone", 44.428, -110.588, "Wyoming"], ["Grand Teton", 43.790, -110.682, "Wyoming"]] },
+      ["Yellowstone", 44.428, -110.588, "Wyoming"], ["Grand Teton", 43.790, -110.682, "Wyoming"],
+      ["Glacier", 48.696, -113.718, "Montana"]] },
     { name: "Abroad", places: [
       ["Banff", 51.178, -115.571, "Canada"], ["Nassau", 25.048, -77.355, "Bahamas"],
       ["Tokyo", 35.676, 139.650, "Japan"], ["Mount Fuji", 35.460, 138.833, "Japan"],
